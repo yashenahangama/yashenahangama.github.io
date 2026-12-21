@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yashen Ahangama | Mechanical engineering portfolio</title>
+<meta name="claude:search" content="A one-page mechanical engineering portfolio website with case studies that open as you scroll. It shows a Formula Student brake caliper, an outboard upright and a CNC-machined wheel hub, with CAD renders, FEA plots and machining photos. Dark violet design with a light theme switch and an engineering drawing title block.">
+<meta name="description" content="Mechanical engineering portfolio of Yashen Ahangama, Monash University: a custom Formula Student brake caliper, an outboard upright and a CNC-machined wheel hub.">
+<meta name="author" content="Yashen Ahangama">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yashen Ahangama | Mechanical engineering portfolio">
+<meta property="og:description" content="Design, FEA and machining work from Monash Motorsport and Monash Human Powered Vehicles.">
+<meta property="og:url" content="https://yashenahangama.github.io/">
+<meta property="og:image" content="https://yashenahangama.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16131F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.classList.add("js");
+  })();
+</script>
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --maxw: 1200px;
+  --gutter: clamp(1.1rem, 4vw, 2.5rem);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+html[data-theme="dark"] {
+  --bg: #16131F;
+  --bg-2: #1E1A2B;
+  --ink: #EDE9F7;
+  --mute: #A7A0BE;
+  --rule: #302A43;
+  --rule-strong: #4A4163;
+  --violet: #A07BFF;
+  --violet-solid: #7C3AED;
+  --on-violet: #FFFFFF;
+  --plate: #F1EEF9;
+  --plate-ink: #3B1F7A;
+  --glow: rgba(160, 123, 255, .38);
+  --grid: rgba(160, 123, 255, .07);
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --bg: #FAF9FE;
+  --bg-2: #F1EDFB;
+  --ink: #1C1A27;
+  --mute: #5C576D;
+  --rule: #E2DBF2;
+  --rule-strong: #C9BEE6;
+  --violet: #6D28D9;
+  --violet-solid: #6D28D9;
+  --on-violet: #FFFFFF;
+  --plate: #FFFFFF;
+  --plate-ink: #4C1D95;
+  --glow: rgba(109, 40, 217, .22);
+  --grid: rgba(109, 40, 217, .06);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .4s ease, color .4s ease;
+}
+img { display: block; max-width: 100%; height: auto; }
+main { overflow-x: clip; }
+a { color: var(--violet); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { margin: 0; line-height: 1.05; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 780; font-stretch: 115%; font-variation-settings: "wdth" 115; letter-spacing: -.015em; }
+h3 { font-size: 1.3rem; font-weight: 700; font-variation-settings: "wdth" 108; letter-spacing: -.005em; margin-bottom: .8rem; }
+p { margin: 0 0 1em; max-width: 66ch; }
+.quiet { color: var(--mute); font-size: .97rem; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--violet-solid); color: var(--on-violet); padding: .6rem 1rem; z-index: 100; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: .75rem var(--gutter);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s ease, background-color .4s ease;
+}
+.topbar.scrolled { border-bottom-color: var(--rule); }
+.brand { display: flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; font-weight: 700; white-space: nowrap; }
+.brand-mark {
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px;
+  background: var(--violet-solid); color: var(--on-violet);
+  font-size: .78rem; font-weight: 800; font-variation-settings: "wdth" 125; letter-spacing: .02em;
+}
+.topbar nav { margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar ul { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.topbar nav a {
+  display: block; padding: .4rem .7rem; border-radius: 999px;
+  color: var(--mute); text-decoration: none; font-size: .9rem; white-space: nowrap;
+  transition: color .2s ease, background-color .2s ease;
+}
+.topbar nav a:hover { color: var(--ink); }
+.topbar nav a.active { color: var(--ink); background: var(--bg-2); }
+.theme-toggle {
+  flex: none; width: 2.4rem; height: 2.4rem; border-radius: 999px;
+  border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer;
+  display: grid; place-items: center; transition: border-color .2s ease, transform .5s var(--ease);
+}
+.theme-toggle:hover { border-color: var(--violet); }
+.theme-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-toggle .i-moon { fill: currentColor; stroke: none; }
+html[data-theme="dark"] .i-moon, html[data-theme="light"] .i-sun { display: none; }
+
+/* ---------- layout ---------- */
+main > section, .foot { max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 2rem; }
+.section-head p { color: var(--mute); margin: 0; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center; min-height: calc(100vh - 64px); padding-top: 3rem; padding-bottom: 4rem; position: relative;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0 calc(-1 * var(--gutter)); z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 70% at 70% 45%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 45%, #000 20%, transparent 75%);
+}
+.kicker { color: var(--mute); font-size: 1rem; margin-bottom: 1.2rem; }
+h1 {
+  font-size: clamp(3rem, 6.6vw, 6.8rem); font-weight: 820; line-height: .86; letter-spacing: -.025em;
+  font-stretch: 125%; font-variation-settings: "wdth" 125; margin-bottom: 1.8rem;
+}
+h1 span { display: block; }
+h1 span + span { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.lede { font-size: clamp(1.1rem, 1.6vw, 1.28rem); line-height: 1.55; max-width: 40ch; margin-bottom: 2rem; }
+.cta { display: flex; flex-wrap: wrap; gap: .7rem; }
+.btn {
+  display: inline-flex; align-items: center; padding: .72rem 1.2rem; border-radius: 999px;
+  border: 1px solid var(--rule-strong); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem;
+  transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.btn:hover { border-color: var(--violet); }
+.btn-solid { background: var(--violet-solid); border-color: var(--violet-solid); color: var(--on-violet); }
+.btn-solid:hover { background: color-mix(in srgb, var(--violet-solid) 85%, #fff); border-color: transparent; }
+
+.hero-plate { margin: 0; }
+.hero-stage {
+  position: relative; border-radius: 18px; background: var(--plate);
+  box-shadow: 0 0 0 1px var(--rule), 0 30px 80px -30px var(--glow);
+  aspect-ratio: 933 / 1097; overflow: visible; isolation: isolate;
+}
+.hero-stage::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 40%), var(--glow), transparent 70%);
+  mix-blend-mode: multiply; opacity: 0; transition: opacity .4s ease;
+}
+.hero-stage:hover::after { opacity: .55; }
+.hero-stage img { width: 100%; height: 100%; object-fit: contain; padding: 6% 9%; cursor: zoom-in; mix-blend-mode: multiply; }
+.callouts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.callouts .lead { fill: none; stroke: var(--plate-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 200; stroke-dashoffset: 200; }
+.callouts .dot { fill: var(--plate-ink); opacity: 0; }
+.callout {
+  position: absolute; font-size: clamp(.68rem, 1.05vw, .82rem); font-weight: 600; color: var(--plate-ink);
+  font-variation-settings: "wdth" 88; white-space: nowrap; opacity: 0; transform: translateY(4px);
+  transition: opacity .5s ease, transform .5s var(--ease);
+}
+.c1 { left: 2.5%; top: 1.2%; }
+.c2 { left: 2.5%; top: 91.2%; }
+.c3 { right: 1.5%; top: 21.6%; }
+.hero.drawn .callouts .lead { animation: draw 1.4s var(--ease) forwards; }
+.hero.drawn .callouts .lead:nth-of-type(2) { animation-delay: .25s; }
+.hero.drawn .callouts .lead:nth-of-type(3) { animation-delay: .5s; }
+.hero.drawn .callouts .dot { animation: pop .3s ease forwards; }
+.hero.drawn .callout { opacity: 1; transform: none; }
+.hero.drawn .c1 { transition-delay: .9s; } .hero.drawn .c2 { transition-delay: 1.15s; } .hero.drawn .c3 { transition-delay: 1.4s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { to { opacity: 1; } }
+.hero-plate figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; margin-top: 1rem; font-size: .88rem; color: var(--mute); }
+.hero-num strong { color: var(--violet); font-weight: 700; }
+
+/* ---------- about ---------- */
+.about {
+  display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  padding-top: 6rem; padding-bottom: 6rem; border-top: 1px solid var(--rule);
+}
+.about-photo { margin: 0; grid-row: span 2; }
+.about-photo img { border-radius: 14px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.about-text h2 { margin-bottom: 1.4rem; }
+.facts { margin: 0; display: grid; border-top: 1px solid var(--rule); }
+.facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--rule); }
+.facts dt { color: var(--mute); font-size: .92rem; }
+.facts dd { margin: 0; font-size: .97rem; }
+
+/* ---------- projects / case studies ---------- */
+.projects { padding-top: 5rem; border-top: 1px solid var(--rule); }
+.case { border-top: 1px solid var(--rule); padding: 3rem 0 3.5rem; }
+.case-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title stats" "toggle stats";
+  gap: 1.2rem 3rem; align-items: start;
+}
+.case-title { grid-area: title; }
+.case-title h2 { margin-bottom: .9rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.meta li { font-size: .85rem; color: var(--mute); padding: .25rem .65rem; border: 1px solid var(--rule); border-radius: 999px; }
+.case-summary { grid-area: stats; max-width: 44ch; color: var(--mute); margin: 0; }
+.stats { grid-area: stats; display: grid; grid-template-columns: repeat(3, minmax(0, 9.5rem)); gap: 1.5rem; position: relative; }
+.stats-note { position: absolute; top: -1.6rem; left: 0; margin: 0; font-size: .78rem; color: var(--mute); }
+.stat { display: flex; flex-direction: column; gap: .35rem; }
+.stat-value {
+  font-size: clamp(2.1rem, 3.6vw, 2.9rem); line-height: 1; font-weight: 700; color: var(--violet);
+  font-variation-settings: "wdth" 72; font-stretch: 72%; font-variant-numeric: tabular-nums; letter-spacing: -.01em;
+}
+.stat-label { font-size: .82rem; color: var(--mute); line-height: 1.35; }
+.case-toggle {
+  grid-area: toggle; justify-self: start; display: inline-flex; align-items: center; gap: .55rem;
+  background: transparent; border: 0; padding: .2rem 0; color: var(--violet); font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
+}
+.case-toggle::before {
+  content: ""; width: .55rem; height: .55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform .5s var(--ease);
+}
+.case.open .case-toggle::before { transform: rotate(-135deg) translate(-2px, -2px); }
+.case-toggle .close-txt, .case.open .case-toggle .open-txt { display: none; }
+.case.open .case-toggle .close-txt { display: inline; }
+
+.js .case-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 1s var(--ease); }
+.js .case.open .case-body { grid-template-rows: 1fr; }
+.case-inner { min-height: 0; overflow: hidden; }
+.js .case-inner > * { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 110ms + 150ms); }
+.js .case.open .case-inner > * { opacity: 1; transform: none; }
+.case-inner > :first-child { margin-top: 2.8rem; }
+
+.block {
+  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  padding: 2.4rem 0; border-bottom: 1px dashed var(--rule); align-items: start;
+}
+.block:last-child { border-bottom: 0; }
+.block-text p { font-size: 1rem; }
+.mine { padding: .9rem 1rem; border-radius: 10px; background: var(--bg-2); }
+.status { padding: .9rem 1rem; border-radius: 10px; background: var(--bg-2); }
+.specs { margin: 0 0 1.4rem; }
+.specs div { padding: .55rem 0; border-bottom: 1px solid var(--rule); }
+.specs dt { font-weight: 700; font-size: .92rem; }
+.specs dd { margin: .1rem 0 0; color: var(--mute); font-size: .95rem; }
+
+/* galleries */
+.gallery { display: grid; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-wide { grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); }
+.g-code { grid-template-columns: minmax(0, 1fr); }
+.g-workshop { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.block > .gallery.g4 { grid-column: 1 / -1; }
+.gallery li { min-width: 0; }
+figure { margin: 0; }
+.frame {
+  background: var(--plate); border-radius: 10px; box-shadow: 0 0 0 1px var(--rule); overflow: hidden; isolation: isolate;
+  transition: box-shadow .3s ease, transform .5s var(--ease);
+}
+.frame:hover { box-shadow: 0 0 0 1px var(--violet), 0 18px 40px -18px var(--glow); transform: translateY(-2px); }
+.frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 7%; mix-blend-mode: multiply; cursor: zoom-in; }
+.g-wide .frame img { aspect-ratio: auto; height: clamp(240px, 30vw, 380px); }
+.g-code .frame img { aspect-ratio: auto; padding: 3%; }
+.plate-dark .frame { background: #FFFFFF; max-width: 340px; }
+.plate-dark .frame img { padding: 4% 6%; }
+.photo .frame img { padding: 0; object-fit: cover; mix-blend-mode: normal; }
+.g-workshop .photo .frame img { aspect-ratio: auto; height: clamp(260px, 32vw, 440px); }
+.hero-photo { margin-top: 1.5rem; }
+.hero-photo .frame img { aspect-ratio: 16 / 8; }
+.plate figcaption { font-size: .84rem; color: var(--mute); margin-top: .6rem; line-height: 1.4; }
+
+/* real sequences get step numbers */
+.steps { counter-reset: step; }
+.steps li { counter-increment: step; position: relative; }
+.steps li::before {
+  content: counter(step); position: absolute; top: .55rem; left: .55rem; z-index: 2;
+  width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 999px;
+  background: var(--violet-solid); color: var(--on-violet); font-size: .8rem; font-weight: 700;
+}
+.flow li { position: relative; }
+.flow li + li::after {
+  content: ""; position: absolute; left: -.72rem; top: calc(37.5% - .22rem); width: .44rem; height: .44rem;
+  border-top: 2px solid var(--mute); border-right: 2px solid var(--mute); transform: rotate(45deg); opacity: .7;
+}
+.hub-steps li::before { display: none; }
+.step-name { display: block; font-weight: 700; font-size: .95rem; margin-bottom: .55rem; }
+.step-name::before { content: counter(step) "  "; color: var(--violet); white-space: pre; }
+.hub-steps .flow li + li::after, .hub-steps li + li::after { top: calc(2.1rem + 37.5% - .22rem); }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+.table-wrap.narrow { max-width: 360px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+thead th { text-align: left; font-weight: 600; color: var(--mute); font-size: .8rem; padding: .5rem .7rem .5rem 0; border-bottom: 1px solid var(--rule-strong); }
+tbody th, tbody td { text-align: left; padding: .55rem .7rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tbody th { font-weight: 500; }
+tr.hl th, tr.hl td { color: var(--violet); font-weight: 650; }
+
+/* ---------- workshop / skills / contact ---------- */
+.workshop, .skills { padding-top: 6rem; padding-bottom: 2rem; }
+.skills-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2.5rem; align-items: start; }
+.skills table { font-size: .97rem; }
+.skills tbody th { font-weight: 650; white-space: nowrap; padding-right: 1.5rem; }
+.certs { padding: 1.3rem 1.4rem; border-radius: 14px; background: var(--bg-2); }
+.certs p { font-size: .95rem; margin-bottom: .7rem; }
+.contact { padding-top: 7rem; padding-bottom: 6rem; text-align: left; }
+.contact h2 { font-size: clamp(2.4rem, 6vw, 4.6rem); font-stretch: 125%; font-variation-settings: "wdth" 125; margin-bottom: 1rem; }
+.contact p { color: var(--mute); margin-bottom: 1.8rem; }
+.foot { padding-top: 2rem; padding-bottom: 6rem; border-top: 1px solid var(--rule); color: var(--mute); font-size: .85rem; }
+
+/* ---------- drawing title block ---------- */
+.titleblock {
+  position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40;
+  display: grid; grid-template-columns: auto minmax(0, 13rem) auto;
+  border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font-size: .72rem; line-height: 1.25;
+}
+.titleblock > div { padding: .4rem .65rem; display: flex; flex-direction: column; gap: .1rem; }
+.titleblock > div + div { border-left: 1px solid var(--rule-strong); }
+.tb-l { color: var(--mute); }
+.tb-v { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-title .tb-v { transition: opacity .25s ease; }
+.tb-title.swap .tb-v { opacity: 0; }
+
+/* ---------- lightbox ---------- */
+.lightbox { border: 0; padding: 0; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; background: transparent; }
+.lightbox::backdrop { background: rgba(12, 10, 18, .88); backdrop-filter: blur(6px); }
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox figure { max-width: min(1200px, 88vw); animation: lb-in .35s var(--ease); }
+.lightbox img { max-height: 80vh; width: auto; margin: 0 auto; border-radius: 10px; background: #FFFFFF; }
+.lightbox figcaption { color: #E6E1F3; text-align: center; margin-top: .9rem; font-size: .95rem; }
+.lightbox button { position: fixed; background: rgba(255, 255, 255, .08); color: #fff; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; width: 2.8rem; height: 2.8rem; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.lightbox button:hover { background: rgba(255, 255, 255, .16); }
+.lb-close { top: 1rem; right: 1rem; }
+.lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+@keyframes lb-in { from { opacity: 0; transform: scale(.97); } }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-plate { max-width: 520px; }
+  .case-head { grid-template-columns: 1fr; grid-template-areas: "title" "stats" "toggle"; }
+  .stats { margin-top: 1.4rem; }
+  .block { grid-template-columns: 1fr; }
+  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow.g4 li:nth-child(3)::after { display: none; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .titleblock { display: none; }
+}
+@media (max-width: 640px) {
+  .g3 .frame img { aspect-ratio: 16 / 10; }
+  body { font-size: 1rem; }
+  .brand-name { display: none; }
+  .topbar { gap: .8rem; }
+  .about { grid-template-columns: 1fr; padding-top: 4rem; padding-bottom: 4rem; }
+  .about-photo { max-width: 240px; grid-row: auto; }
+  .facts div { grid-template-columns: 1fr; gap: .1rem; }
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+  .g3, .g-wide, .g-workshop { grid-template-columns: 1fr; }
+  .flow.g3 li + li::after { display: none; }
+  .callout { font-size: .62rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .callouts .lead { stroke-dashoffset: 0; }
+  .callouts .dot, .callout { opacity: 1; transform: none; }
+  .js .case-inner > * { opacity: 1; transform: none; }
+}
+
+.block.split .block-text { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); gap: 0 clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.block.split .block-text > .table-wrap { grid-column: 2; grid-row: 1 / span 3; }
+@media (max-width: 1000px) { .block.split .block-text { grid-template-columns: 1fr; } .block.split .block-text > .table-wrap { grid-column: auto; grid-row: auto; } }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Back to top"><span class="brand-mark" aria-hidden="true">YA</span><span class="brand-name">Yashen Ahangama</span></a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#caliper">Brake caliper</a></li>
+      <li><a href="#outboard">Outboard</a></li>
+      <li><a href="#hub">Wheel hub</a></li>
+      <li><a href="#workshop">Workshop</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
+  </button>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" data-sheet="01" data-title="Engineering portfolio">
+  <div class="hero-text">
+    <p class="kicker">Engineering portfolio 2026</p>
+    <h1><span>Yashen</span> <span>Ahangama</span></h1>
+    <p class="lede">Fourth-year mechanical engineering student at Monash University. I design, analyse and machine parts for Monash Motorsport, overall winners of FSAE-A 2026, and before that for Monash Human Powered Vehicles.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#caliper">See the brake caliper</a>
+      <a class="btn" href="mailto:yashen.ahangama@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/yashen-ahangama/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <figure class="hero-plate" aria-labelledby="hero-cap">
+    <div class="hero-stage">
+      <img src="assets/img/caliper-assembly.webp" alt="Custom rear brake caliper assembly in Siemens NX" width="933" height="1097" fetchpriority="high" decoding="async" class="" data-zoom data-caption="Custom rear brake caliper assembly, Siemens NX">
+      <svg class="callouts" viewBox="0 0 100 118" preserveAspectRatio="none" aria-hidden="true">
+        <path class="lead" d="M33 14 L18 6 L2 6" />
+        <path class="lead" d="M46 60 L22 112 L2 112" />
+        <path class="lead" d="M80 50 L91 30 L99 30" />
+        <circle class="dot" cx="33" cy="14" r="0.9"/>
+        <circle class="dot" cx="46" cy="60" r="0.9"/>
+        <circle class="dot" cx="80" cy="50" r="0.9"/>
+      </svg>
+      <span class="callout c1">Sintered pads, 4140 pad pin</span>
+      <span class="callout c2">Monoblock body, Al 7075-T6</span>
+      <span class="callout c3">Ø25 mm piston</span>
+    </div>
+    <figcaption id="hero-cap"><span>Custom rear brake caliper, Siemens NX</span><span class="hero-num"><strong>131.7 g</strong> against 290 g for the caliper it replaces</span></figcaption>
+  </figure>
+</section>
+
+<section class="about" id="about" data-sheet="01" data-title="About me">
+  <figure class="about-photo"><img src="assets/img/headshot.webp" alt="Yashen Ahangama" width="1087" height="1365" loading="lazy" decoding="async" class=""></figure>
+  <div class="about-text">
+    <h2>About me</h2>
+    <p>I'm a fourth-year mechanical engineering student at Monash University. Most of what I know about design has come from building parts for student teams, first speed bike components at Monash Human Powered Vehicles and now brake components at Monash Motorsport.</p>
+    <p>I also work as a student engineer at MoTeC and Bosch. That work is confidential so it isn't shown here.</p>
+    <p>The work I enjoy most is mechanical design, structural analysis and machining, especially for motorsport.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Degree</dt><dd>Bachelor of Engineering (Honours), Mechanical, Monash University, 2023 to 2027</dd></div>
+    <div><dt>Teams</dt><dd>Monash Motorsport, Mechanical Structures (2026 to now), overall winners of FSAE-A 2026<br>Monash Human Powered Vehicles, Chassis and Drivetrain Lead (2023 to 2025)</dd></div>
+    <div><dt>Work</dt><dd>MoTeC, Mechanical Student Engineer<br>Bosch Australia, Quality and Calibration Student Engineer</dd></div>
+    <div><dt>Certificates</dt><dd>Certified SOLIDWORKS Associate (CSWA)<br>TAFE Industry Skills IC281 (manual mill, lathe)</dd></div>
+  </dl>
+</section>
+
+<section class="projects" aria-labelledby="projects-h">
+  <div class="section-head">
+    <h2 id="projects-h">Projects</h2>
+    <p>Each case study opens as you scroll to it. Click any image to see it full size.</p>
+  </div>
+  
+<article class="case" id="caliper" data-sheet="02" data-title="Custom rear brake caliper">
+  <header class="case-head">
+    <div class="case-title">
+      <h2>Custom rear brake caliper</h2>
+      <ul class="meta"><li>Monash Motorsport</li><li>Winter project 2026</li><li>Research, load cases, CAD, FEA, manufacturing plan</li></ul>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-value" data-count="131.7" data-decimals="1" data-prefix="" data-suffix=" g">131.7 g</span><span class="stat-label">caliper assembly mass, down from 290 g</span></div>
+      <div class="stat"><span class="stat-value" data-count="55" data-decimals="0" data-prefix="" data-suffix="%">55%</span><span class="stat-label">lighter than the off-the-shelf caliper it replaces</span></div>
+      <div class="stat"><span class="stat-value" data-count="0.69" data-decimals="2" data-prefix="+" data-suffix="">+0.69</span><span class="stat-label">estimated points for the rear pair</span></div>
+    </div>
+    <button class="case-toggle" aria-expanded="false" aria-controls="caliper-body"><span class="open-txt">Open case study</span><span class="close-txt">Close case study</span></button>
+  </header>
+  <div class="case-body" id="caliper-body"><div class="case-inner">
+
+    <section class="block">
+      <div class="block-text">
+        <h3>The brief</h3>
+        <p>My winter project was to design a custom rear brake caliper for the M27 car, to replace the off-the-shelf calipers the team runs now.</p>
+        <p>I did the research, load cases, CAD, FEA and manufacturing plan, then presented it at the team's preliminary design review, where it passed.</p>
+        <p class="quiet">Main constraints: strength, mounting to the existing upright, fitting around the brake spider and rotor, no piston leaks, a standard brake fitting and DOT4 fluid compatibility.</p>
+      </div>
+      <div class="gallery g3">
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-body-iso.webp" alt="Caliper body CAD, iso view" width="1131" height="1000" loading="lazy" decoding="async" class="" data-zoom data-caption="Monoblock body, Siemens NX"></div><figcaption>Monoblock body, Siemens NX</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-mounting-face.webp" alt="Caliper body CAD, mounting face" width="1171" height="944" loading="lazy" decoding="async" class="" data-zoom data-caption="Mounting face"></div><figcaption>Mounting face</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-assembly-pads.webp" alt="Caliper assembly with pads and pin" width="1172" height="981" loading="lazy" decoding="async" class="" data-zoom data-caption="Full assembly with pads and pin"></div><figcaption>Full assembly with pads and pin</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-text">
+        <h3>Design</h3>
+        <dl class="specs">
+          <div><dt>Body</dt><dd>One-piece monoblock, machined in-house on a 3-axis CNC. M10 fill port and two M5 drain ports.</dd></div>
+          <div><dt>Pads</dt><dd>EBC sintered pads, the same ones the current calipers use.</dd></div>
+          <div><dt>Piston</dt><dd>Compared a custom hard-anodised 6061 piston (12.4 g) with an off-the-shelf stainless one (35.7 g).</dd></div>
+          <div><dt>Pad pin</dt><dd>4140 steel, held with an R-clip and lockwire.</dd></div>
+        </dl>
+        <div class="table-wrap narrow"><table><thead><tr><th scope='col'>Material</th><th scope='col'>Yield</th></tr></thead><tbody><tr class=hl><th scope='row'>Al 7075-T6</th><td>503 MPa</td></tr><tr><th scope='row'>Al 2024-T851</th><td>450 MPa</td></tr><tr><th scope='row'>Al 6061-T6</th><td>276 MPa</td></tr><tr><th scope='row'>4140 steel</th><td>650 MPa</td></tr></tbody></table></div>
+        <p class="quiet">7075-T6 had the best strength for its weight of the four.</p>
+      </div>
+      <div class="gallery g3">
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-exploded.webp" alt="Exploded caliper assembly" width="815" height="1006" loading="lazy" decoding="async" class="" data-zoom data-caption="Exploded view: pads, alignment pin, piston, body"></div><figcaption>Exploded view: pads, alignment pin, piston, body</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-section.webp" alt="Caliper section view" width="1031" height="1080" loading="lazy" decoding="async" class="" data-zoom data-caption="Section through the pads, piston and body"></div><figcaption>Section through the pads, piston and body</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-on-upright.webp" alt="Caliper mounted to the upright" width="892" height="932" loading="lazy" decoding="async" class="" data-zoom data-caption="Mounted to the upright, with the rotor and spider"></div><figcaption>Mounted to the upright, with the rotor and spider</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-text">
+        <h3>Load cases and design stresses</h3>
+        <p>The brake test case is a one-off peak load. The regen endurance case covers repeated braking over the car's life, so its limit comes from fatigue rather than yield.</p>
+        <div class="table-wrap "><table><thead><tr><th scope='col'></th><th scope='col'>Brake test</th><th scope='col'>Regen endurance</th></tr></thead><tbody><tr><th scope='row'>Line pressure</th><td>12 MPa</td><td>4.1 MPa</td></tr><tr><th scope='row'>Clamping force</th><td>5967 N</td><td>2012 N</td></tr><tr><th scope='row'>Tangential braking force</th><td>905 N</td><td>263 N</td></tr><tr class=hl><th scope='row'>Design stress</th><td>420 MPa</td><td>237.3 MPa</td></tr><tr><th scope='row'>Based on</th><td>7075-T6 yield (503 MPa), safety factor 1.2</td><td>Fatigue over a 1000 km car life at 120 °C (8592 equivalent cycles), safety factor 1.2</td></tr></tbody></table></div>
+      </div>
+      <div class="gallery g-code">
+        <figure class="plate"><div class="frame"><img src="assets/img/matlab-script.webp" alt="MATLAB fatigue script inputs" width="1143" height="1015" loading="lazy" decoding="async" class="" data-zoom data-caption="Fatigue design stress from the MATLAB script: inputs"></div><figcaption>Fatigue design stress from the MATLAB script: inputs</figcaption></figure>
+        <figure class="plate plate-dark"><div class="frame"><img src="assets/img/matlab-output.webp" alt="MATLAB command window output: design stress 237.3 MPa, 8592 cycles" width="285" height="97" loading="lazy" decoding="async" class="" data-zoom data-caption="Output: 237.3 MPa at 8592 equivalent cycles"></div><figcaption>Output: 237.3 MPa at 8592 equivalent cycles</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-text">
+        <h3>FEA of the caliper body (ANSYS)</h3>
+        <p>The body is bolted to a dummy mount block standing in for the upright, with frictional contact (µ = 0.2) and the bolt washers modelled as springs.</p>
+        <div class="table-wrap "><table><thead><tr><th scope='col'></th><th scope='col'>Brake test</th><th scope='col'>Regen endurance</th></tr></thead><tbody><tr class=hl><th scope='row'>Max stress / design stress</th><td>406 / 420 MPa</td><td>133 / 237 MPa</td></tr><tr><th scope='row'>Max deformation</th><td>0.39 mm</td><td>0.13 mm</td></tr></tbody></table></div>
+      </div>
+      <div class="gallery g3">
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-fea-brake.webp" alt="FEA, brake test case" width="1600" height="1227" loading="lazy" decoding="async" class="" data-zoom data-caption="Brake test: peak 406 MPa against 420 MPa allowed"></div><figcaption>Brake test: peak 406 MPa against 420 MPa allowed</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-fea-regen.webp" alt="FEA, regen endurance case" width="1600" height="1323" loading="lazy" decoding="async" class="" data-zoom data-caption="Regen endurance: peak 133 MPa against 237 MPa allowed"></div><figcaption>Regen endurance: peak 133 MPa against 237 MPa allowed</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/caliper-mesh.webp" alt="FEA mesh of the caliper body" width="1600" height="1292" loading="lazy" decoding="async" class="" data-zoom data-caption="Mesh: 1.2 mm on the body, refined to 0.45 mm at the bridging arch and 0.8 mm at the mount arch"></div><figcaption>Mesh: 1.2 mm on the body, refined to 0.45 mm at the bridging arch and 0.8 mm at the mount arch</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-text">
+        <h3>Manufacturing plan and testing</h3>
+        <p>The seal test jig is a machined block with the same piston bore as the caliper. It lets me check the seals hold pressure before cutting the real body.</p>
+        <p class="status"><strong>Status:</strong> PDR passed and assembly fit-checked. Next is machining the body, testing the seals on the jig, then rig testing.</p>
+      </div>
+      <ol class="gallery g3 flow">
+        <li><figure class="plate"><div class="frame"><img src="assets/img/caliper-billet.webp" alt="7075-T6 billet stock" width="847" height="952" loading="lazy" decoding="async" class="" data-zoom data-caption="Start: 7075-T6 billet"></div><figcaption>Start: 7075-T6 billet</figcaption></figure></li>
+        <li><figure class="plate"><div class="frame"><img src="assets/img/caliper-machining.webp" alt="Planned machining profile in the billet" width="1005" height="795" loading="lazy" decoding="async" class="" data-zoom data-caption="Planned 3-axis machining from billet"></div><figcaption>Planned 3-axis machining from billet</figcaption></figure></li>
+        <li><figure class="plate"><div class="frame"><img src="assets/img/seal-jig.webp" alt="Seal test jig" width="1355" height="1590" loading="lazy" decoding="async" class="" data-zoom data-caption="Seal test jig with the same bore"></div><figcaption>Seal test jig with the same bore</figcaption></figure></li>
+      </ol>
+    </section>
+
+  </div></div>
+</article>
+  
+<article class="case" id="outboard" data-sheet="03" data-title="Front outboard assembly">
+  <header class="case-head">
+    <div class="case-title">
+      <h2>Front outboard assembly</h2>
+      <ul class="meta"><li>Monash Motorsport</li><li>Recruitment project 2026</li><li>Team of four</li></ul>
+    </div>
+    <div class="stats team">
+      <p class="stats-note">Team result</p>
+      <div class="stat"><span class="stat-value" data-count="1297" data-decimals="0" data-prefix="" data-suffix=" g">1297 g</span><span class="stat-label">full assembly, down from 1775 g on M25</span></div>
+      <div class="stat"><span class="stat-value" data-count="27" data-decimals="0" data-prefix="" data-suffix="%">27%</span><span class="stat-label">lighter than the M25 assembly</span></div>
+      <div class="stat"><span class="stat-value" data-count="0.61" data-decimals="2" data-prefix="+" data-suffix="">+0.61</span><span class="stat-label">estimated points (hub +0.37, upright +0.24)</span></div>
+    </div>
+    <button class="case-toggle" aria-expanded="false" aria-controls="outboard-body"><span class="open-txt">Open case study</span><span class="close-txt">Close case study</span></button>
+  </header>
+  <div class="case-body" id="outboard-body"><div class="case-inner">
+
+    <section class="block">
+      <div class="block-text">
+        <h3>The project</h3>
+        <p>For our recruitment project, a team of four of us designed a front-right wheel hub and upright for a rear-wheel-drive M26 car, then presented it to the team.</p>
+        <p>The targets were to beat the M25 hub and upright masses and match its 0.08 deg/G camber compliance, with parts made in-house that last a 1000 km car life.</p>
+        <p class="mine"><strong>My part:</strong> the Fixed Upright 1 concept and its topology optimisation, work on the upright FEA, the upright and hub manufacturing plans, and integrating the full assembly by myself.</p>
+      </div>
+      <div class="gallery g-wide">
+        <figure class="plate"><div class="frame"><img src="assets/img/outboard-exploded.webp" alt="Exploded outboard assembly" width="1458" height="1139" loading="lazy" decoding="async" class="" data-zoom data-caption="The final assembly I integrated: hub, upright, bearings, brake spider and fasteners"></div><figcaption>The final assembly I integrated: hub, upright, bearings, brake spider and fasteners</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/outboard-section.webp" alt="Outboard assembly section" width="673" height="1170" loading="lazy" decoding="async" class="" data-zoom data-caption="Section through the wheel centre"></div><figcaption>Section through the wheel centre</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block split">
+      <div class="block-text">
+        <h3>Upright concept: topology optimisation</h3>
+        <p>Three directions were compared on mass and manufacturability. Mine was the lightest, but the cut-outs made it the hardest to machine.</p>
+        <div class="table-wrap "><table><thead><tr><th scope='col'>Concept</th><th scope='col'>Idea</th><th scope='col'>Mass</th><th scope='col'>Ease of machining</th></tr></thead><tbody><tr class=hl><th scope='row'>Fixed Upright 1 (mine)</th><td>Cut-outs based on the topology result, lowest mass</td><td>468 g</td><td>Low</td></tr><tr><th scope='row'>Fixed Upright 2</th><td>Blocky geometry, focused on easy machining</td><td>473 g</td><td>High</td></tr><tr><th scope='row'>Modular</th><td>One body that works on both sides of the car</td><td>537 g</td><td>Medium</td></tr></tbody></table></div>
+      </div>
+      <ol class="gallery g4 flow steps">
+        <li><figure class="plate"><div class="frame"><img src="assets/img/upright-topology.webp" alt="Topology optimisation of the upright design space" width="1081" height="742" loading="lazy" decoding="async" class="" data-zoom data-caption="Topology optimisation of the upright design space"></div><figcaption>Topology optimisation of the upright design space</figcaption></figure></li>
+        <li><figure class="plate"><div class="frame"><img src="assets/img/upright-markup.webp" alt="Topology result marked up by hand" width="1184" height="884" loading="lazy" decoding="async" class="" data-zoom data-caption="Marked up the result to decide what to keep"></div><figcaption>Marked up the result to decide what to keep</figcaption></figure></li>
+        <li><figure class="plate"><div class="frame"><img src="assets/img/upright-fixed1.webp" alt="Fixed Upright 1 CAD" width="1040" height="1023" loading="lazy" decoding="async" class="" data-zoom data-caption="Fixed Upright 1 CAD, 467.7 g"></div><figcaption>Fixed Upright 1 CAD, 467.7 g</figcaption></figure></li>
+        <li><figure class="plate"><div class="frame"><img src="assets/img/upright-fixed1-fea.webp" alt="Fixed Upright 1 FEA, Combined 3 case" width="1122" height="886" loading="lazy" decoding="async" class="" data-zoom data-caption="FEA, Combined 3 case: 203.3 MPa peak, 0.51 mm deflection"></div><figcaption>FEA, Combined 3 case: 203.3 MPa peak, 0.51 mm deflection</figcaption></figure></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <div class="block-text">
+        <h3>Upright FEA</h3>
+        <p class="quiet">Load cases from M24 MoTeC data. Final upright: 473 g, 7075-T6, camber compliance 0.08 deg/G (on target). Fatigue design stress 200.3 MPa.</p>
+        <div class="table-wrap narrow"><table><thead><tr><th scope='col'>Load case</th><th scope='col'>Long. (G)</th><th scope='col'>Lat. (G)</th></tr></thead><tbody><tr><th scope='row'>Pure lateral</th><td>0</td><td>-2.2</td></tr><tr><th scope='row'>Pure braking</th><td>-1.7</td><td>0</td></tr><tr><th scope='row'>Chicane (combined 1)</th><td>-0.9</td><td>-1.9</td></tr><tr><th scope='row'>Combined 3</th><td>-1.2</td><td>-1.0</td></tr></tbody></table></div>
+      </div>
+      <div class="gallery g3">
+        <figure class="plate"><div class="frame"><img src="assets/img/upright-fea-combined3.webp" alt="Upright FEA, Combined 3" width="1058" height="1291" loading="lazy" decoding="async" class="" data-zoom data-caption="Combined 3"></div><figcaption>Combined 3</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/upright-fea-lateral.webp" alt="Upright FEA, pure lateral" width="710" height="888" loading="lazy" decoding="async" class="" data-zoom data-caption="Pure lateral"></div><figcaption>Pure lateral</figcaption></figure>
+        <figure class="plate"><div class="frame"><img src="assets/img/upright-fea-braking.webp" alt="Upright FEA, pure braking" width="721" height="915" loading="lazy" decoding="async" class="" data-zoom data-caption="Pure braking"></div><figcaption>Pure braking</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="block-text">
+        <h3>Manufacturing plan</h3>
+        <div class="table-wrap "><table><thead><tr><th scope='col'>Upright operation</th><th scope='col'>Machine</th></tr></thead><tbody><tr><th scope='row'>Mill top and bore</th><td>Leadwell CNC</td></tr><tr><th scope='row'>Flip, mill bottom face</th><td>Leadwell with jig</td></tr><tr><th scope='row'>Mill side features</th><td>Leadwell with rotary chuck</td></tr><tr><th scope='row'>Upper clevis mounting holes</th><td>Manual mill</td></tr></tbody></table></div>
+      </div>
+      <ol class="gallery g3 flow">
+        <li><figure class="plate"><div class="frame"><img src="assets/img/upright-billet.webp" alt="Upright billet" width="852" height="375" loading="lazy" decoding="async" class="" data-zoom data-caption="Billet"></div><figcaption>Billet</figcaption></figure></li>
+        <li><figure class="plate"><div class="frame"><img src="assets/img/upright-in-stock.webp" alt="Upright nested in the stock" width="1242" height="972" loading="lazy" decoding="async" class="" data-zoom data-caption="Upright in the stock"></div><figcaption>Upright in the stock</figcaption></figure></li>
+        <li><figure class="plate"><div class="frame"><img src="assets/img/upright-finished-cad.webp" alt="Finished upright, CAD" width="715" height="1123" loading="lazy" decoding="async" class="" data-zoom data-caption="Finished upright (CAD)"></div><figcaption>Finished upright (CAD)</figcaption></figure></li>
+      </ol>
+    </section>
+
+  </div></div>
+</article>
+  
+<article class="case" id="hub" data-sheet="04" data-title="CNC wheel hub">
+  <header class="case-head">
+    <div class="case-title">
+      <h2>CNC wheel hub for the speed bike</h2>
+      <ul class="meta"><li>Monash Human Powered Vehicles</li><li>Design, analysis and machining</li></ul>
+    </div>
+    <p class="case-summary">I designed, analysed and machined a custom wheel hub for the speed bike, taking it from CAD through FEA and CAM to a finished part.</p>
+    <button class="case-toggle" aria-expanded="false" aria-controls="hub-body"><span class="open-txt">Open case study</span><span class="close-txt">Close case study</span></button>
+  </header>
+  <div class="case-body" id="hub-body"><div class="case-inner">
+    <ol class="gallery g4 flow steps hub-steps">
+      <li><span class="step-name">CAD</span><figure class="plate"><div class="frame"><img src="assets/img/hub-cad.webp" alt="Wheel hub CAD in SolidWorks" width="966" height="910" loading="lazy" decoding="async" class="" data-zoom data-caption="SolidWorks model"></div><figcaption>SolidWorks model</figcaption></figure></li>
+      <li><span class="step-name">FEA</span><figure class="plate"><div class="frame"><img src="assets/img/hub-fea.webp" alt="Wheel hub FEA, von Mises stress in MPa" width="1343" height="1152" loading="lazy" decoding="async" class="" data-zoom data-caption="ANSYS Workbench, peak 336.9 MPa"></div><figcaption>ANSYS Workbench, peak 336.9 MPa</figcaption></figure></li>
+      <li><span class="step-name">CAM</span><figure class="plate"><div class="frame"><img src="assets/img/hub-cam.webp" alt="Fusion 360 CAM toolpaths for the hub" width="1600" height="1317" loading="lazy" decoding="async" class="" data-zoom data-caption="Fusion 360 toolpaths"></div><figcaption>Fusion 360 toolpaths</figcaption></figure></li>
+      <li><span class="step-name">Machined</span><figure class="plate photo"><div class="frame"><img src="assets/img/hub-machining.webp" alt="Hub being machined on the CNC mill" width="679" height="791" loading="lazy" decoding="async" class="" data-zoom data-caption="On the CNC mill"></div><figcaption>On the CNC mill</figcaption></figure></li>
+    </ol>
+    <figure class="plate photo hero-photo"><div class="frame"><img src="assets/img/hub-finished.webp" alt="Finished machined wheel hubs" width="1284" height="972" loading="lazy" decoding="async" class="" data-zoom data-caption="The finished hubs"></div><figcaption>The finished hubs</figcaption></figure>
+  </div></div>
+</article>
+</section>
+
+<section class="workshop" id="workshop" data-sheet="05" data-title="Workshop">
+  <div class="section-head">
+    <h2>In the workshop</h2>
+    <p>Trained through TAFE Industry Skills (IC281) on hand tools, manual mills and lathes.</p>
+  </div>
+  <div class="gallery g-workshop">
+    <figure class="plate photo"><div class="frame"><img src="assets/img/workshop-cnc.webp" alt="CNC milling the wheel hub" width="1531" height="1189" loading="lazy" decoding="async" class="" data-zoom data-caption="CNC milling: wheel hub"></div><figcaption>CNC milling: wheel hub</figcaption></figure>
+    <figure class="plate photo"><div class="frame"><img src="assets/img/workshop-lathe.webp" alt="Turning a part on the lathe" width="1147" height="1374" loading="lazy" decoding="async" class="" data-zoom data-caption="Lathe work"></div><figcaption>Lathe work</figcaption></figure>
+  </div>
+</section>
+
+<section class="skills" id="skills" data-sheet="06" data-title="Skills and tools">
+  <div class="section-head"><h2>Skills and tools</h2><p>Each one links to where I used it.</p></div>
+  <div class="skills-grid">
+    <div class="table-wrap "><table><thead><tr><th scope='col'>Tool or process</th><th scope='col'>Where I used it</th></tr></thead><tbody><tr><th scope='row'>Siemens NX</th><td><a href="#caliper">Brake caliper</a>, <a href="#outboard">upright concept and outboard assembly</a></td></tr><tr><th scope='row'>SolidWorks (CSWA)</th><td>MHP parts, including the <a href="#hub">wheel hub</a></td></tr><tr><th scope='row'>ANSYS Workbench</th><td><a href="#caliper">Caliper FEA</a>, <a href="#outboard">upright topology optimisation and FEA</a>, <a href="#hub">hub FEA</a>, trike topology optimisation</td></tr><tr><th scope='row'>MATLAB</th><td><a href="#caliper">Fatigue design stress for the caliper</a></td></tr><tr><th scope='row'>Hand calculations</th><td><a href="#caliper">Brake load cases: clamping and braking forces</a></td></tr><tr><th scope='row'>Fusion 360 CAM</th><td><a href="#hub">Toolpaths for the wheel hub</a></td></tr><tr><th scope='row'>CNC and manual machining</th><td><a href="#hub">Wheel hub</a>, <a href="#outboard">upright and hub manufacturing plans</a>, <a href="#workshop">TAFE IC281 training</a></td></tr></tbody></table></div>
+    <aside class="certs">
+      <h3>Certificates</h3>
+      <p>Certified SOLIDWORKS Associate (CSWA), Mechanical Design</p>
+      <p>TAFE Industry Skills IC281: hand tools, manual mill, lathe</p>
+    </aside>
+  </div>
+</section>
+
+<section class="contact" id="contact" data-sheet="07" data-title="Contact">
+  <h2>Get in touch</h2>
+  <p>I'm looking for mechanical engineering internships in motorsport and automotive.</p>
+  <div class="cta">
+    <a class="btn btn-solid" href="mailto:yashen.ahangama@gmail.com">yashen.ahangama@gmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/yashen-ahangama/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© 2026 Yashen Ahangama. Industry work at MoTeC and Bosch is confidential and not shown.</p>
+</footer>
+
+<aside class="titleblock" aria-hidden="true">
+  <div><span class="tb-l">Drawn by</span><span class="tb-v">Y. Ahangama</span></div>
+  <div class="tb-title"><span class="tb-l">Title</span><span class="tb-v" data-tb-title>Engineering portfolio</span></div>
+  <div><span class="tb-l">Sheet</span><span class="tb-v"><span data-tb-sheet>01</span> of 07</span></div>
+</aside>
+
+<dialog class="lightbox" aria-label="Image viewer">
+  <button class="lb-close" type="button" aria-label="Close image">×</button>
+  <button class="lb-prev" type="button" aria-label="Previous image">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" type="button" aria-label="Next image">›</button>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- theme toggle ---------- */
+  var toggle = document.querySelector(".theme-toggle");
+  function setThemeLabel() {
+    var dark = root.getAttribute("data-theme") === "dark";
+    toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#16131F" : "#FAF9FE");
+  }
+  setThemeLabel();
+  toggle.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    setThemeLabel();
+  });
+
+  /* ---------- top bar border on scroll ---------- */
+  var bar = document.querySelector(".topbar");
+  function onScroll() { bar.classList.toggle("scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- hero callouts draw in ---------- */
+  var hero = document.querySelector(".hero");
+  requestAnimationFrame(function () { setTimeout(function () { hero.classList.add("drawn"); }, reduce ? 0 : 350); });
+  var stage = document.querySelector(".hero-stage");
+  stage.addEventListener("pointermove", function (e) {
+    var r = stage.getBoundingClientRect();
+    stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+    stage.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+  });
+
+  /* ---------- count-up stats ---------- */
+  function countUp(el) {
+    if (el.dataset.done) return;
+    el.dataset.done = "1";
+    var end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || "0", 10);
+    var pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
+    if (reduce) { el.textContent = pre + end.toFixed(dec) + suf; return; }
+    var t0 = null, dur = 1300;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + (end * e).toFixed(dec) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = pre + (0).toFixed(dec) + suf;
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- case studies open as you scroll ---------- */
+  var cases = Array.prototype.slice.call(document.querySelectorAll(".case"));
+  cases.forEach(function (c) {
+    Array.prototype.forEach.call(c.querySelectorAll(".case-inner > *"), function (el, i) { el.style.setProperty("--i", i); });
+    var btn = c.querySelector(".case-toggle");
+    btn.addEventListener("click", function () { setOpen(c, !c.classList.contains("open"), true); });
+  });
+  function setOpen(c, open, manual) {
+    c.classList.toggle("open", open);
+    c.querySelector(".case-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+    if (manual) c.dataset.manual = "1";
+    if (open) Array.prototype.forEach.call(c.querySelectorAll(".stat-value"), countUp);
+  }
+  if (reduce || !("IntersectionObserver" in window)) {
+    cases.forEach(function (c) { setOpen(c, true); });
+  } else {
+    var caseObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var c = en.target.closest(".case");
+        if (en.isIntersecting && !c.dataset.manual) { setOpen(c, true); caseObs.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -30% 0px", threshold: 0.2 });
+    cases.forEach(function (c) { caseObs.observe(c.querySelector(".case-head")); });
+  }
+  // nav links and skill links open the case they point to
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.querySelector(a.getAttribute("href"));
+    if (target && target.classList.contains("case") && !target.classList.contains("open")) setOpen(target, true);
+  });
+  if (location.hash) {
+    var t = document.querySelector(location.hash);
+    if (t && t.classList.contains("case")) setOpen(t, true);
+  }
+
+  /* ---------- title block + active nav ---------- */
+  var tb = document.querySelector(".tb-title"), tbTitle = document.querySelector("[data-tb-title]"), tbSheet = document.querySelector("[data-tb-sheet]");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".topbar nav a"));
+  var sheets = Array.prototype.slice.call(document.querySelectorAll("[data-sheet]"));
+  var current = null;
+  function show(el) {
+    if (el === current) return;
+    current = el;
+    tb.classList.add("swap");
+    setTimeout(function () {
+      tbTitle.textContent = el.dataset.title;
+      tbSheet.textContent = el.dataset.sheet;
+      tb.classList.remove("swap");
+    }, reduce ? 0 : 180);
+    navLinks.forEach(function (l) { l.classList.toggle("active", l.getAttribute("href") === "#" + el.id); });
+  }
+  if ("IntersectionObserver" in window) {
+    var secObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) show(en.target); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sheets.forEach(function (s) { secObs.observe(s); });
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = document.querySelector(".lightbox");
+  var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption");
+  var group = [], idx = 0;
+  function render() {
+    var el = group[idx];
+    lbImg.src = el.currentSrc || el.src;
+    lbImg.alt = el.alt;
+    lbCap.textContent = el.dataset.caption || el.alt;
+    var many = group.length > 1;
+    lb.querySelector(".lb-prev").hidden = !many;
+    lb.querySelector(".lb-next").hidden = !many;
+  }
+  document.addEventListener("click", function (e) {
+    var im = e.target.closest("img[data-zoom]");
+    if (!im || typeof lb.showModal !== "function") return;
+    var scope = im.closest(".case, .workshop, .hero") || document;
+    group = Array.prototype.slice.call(scope.querySelectorAll("img[data-zoom]"));
+    idx = group.indexOf(im);
+    render();
+    lb.showModal();
+  });
+  function move(d) { idx = (idx + d + group.length) % group.length; render(); }
+  lb.querySelector(".lb-close").addEventListener("click", function () { lb.close(); });
+  lb.querySelector(".lb-prev").addEventListener("click", function () { move(-1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { move(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+  lb.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") move(1);
+    if (e.key === "ArrowLeft") move(-1);
+  });
+  // make zoomable images keyboard reachable
+  Array.prototype.forEach.call(document.querySelectorAll("img[data-zoom]"), function (im) {
+    im.tabIndex = 0;
+    im.setAttribute("role", "button");
+    im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); im.click(); } });
+  });
+})();
+
+</script>
+</body>
+</html>
