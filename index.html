@@ -158,6 +158,8 @@ h1 {
   font-stretch: 125%; font-variation-settings: "wdth" 125; margin-bottom: 1.8rem;
 }
 h1 span { display: block; }
+.hero-text { container-type: inline-size; }
+@supports (font-size: 1cqi) { h1 { font-size: min(6.8rem, 14.6cqi); } }
 h1 span + span { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
 .lede { font-size: clamp(1.1rem, 1.6vw, 1.28rem); line-height: 1.55; max-width: 40ch; margin-bottom: 2rem; }
 .cta { display: flex; flex-wrap: wrap; gap: .7rem; }
